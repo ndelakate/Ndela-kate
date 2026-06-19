@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ndela Kate — Creative Fashion Storyteller</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --forest: #2C3D2E;
+    --gold: #B8922A;
+    --warm-white: #FAF8F4;
+    --dark: #1A1A18;
+    --muted: #6B6B60;
+    --border: #D8D0BE;
+    --accent: #E8DFC8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,248,244,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--forest);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--forest); }
+
+  /* HERO */
+  .hero {
+    background: var(--forest);
+    padding: 80px 56px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,146,42,0.15);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 20px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,146,42,0.08);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 0.92;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-bio {
+    margin: 28px 0 36px;
+  }
+
+  .hero-bio-line1 {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 8px;
+  }
+
+  .hero-bio-line2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: rgba(245,240,232,0.6); }
+
+  .hero-handle {
+    margin-top: 36px;
+    font-size: 12px;
+    color: rgba(184,146,42,0.7);
+    letter-spacing: 0.06em;
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat {
+    padding: 28px 20px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-note {
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 3px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 64px 56px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .section-body {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #3A3A34;
+    max-width: 580px;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 2px solid var(--gold);
+    padding: 18px 24px;
+    margin: 32px 0;
+    background: var(--accent);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.5;
+  }
+
+  /* FILMS */
+  .films-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .film-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--cream);
+    transition: border-color 0.2s;
+  }
+
+  .film-card:hover { border-color: var(--gold); }
+
+  .film-card-inner {
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .film-card.featured {
+    border-color: var(--gold);
+    background: var(--forest);
+  }
+
+  .film-left { flex: 1; }
+
+  .film-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .film-card.featured .film-tag { color: rgba(184,146,42,0.8); }
+
+  .film-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .film-card.featured .film-title { color: var(--cream); }
+
+  .film-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 20px;
+  }
+
+  .film-card.featured .film-desc { color: rgba(245,240,232,0.65); }
+
+  .film-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .film-meta-item {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .film-card.featured .film-meta-item { color: rgba(245,240,232,0.45); }
+
+  .film-meta-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .film-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--forest);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .film-card.featured .film-link { color: var(--gold); }
+  .film-link:hover { opacity: 0.7; }
+
+  .film-link-arrow { font-size: 14px; }
+
+  .film-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .badge-live {
+    background: rgba(44,61,46,0.1);
+    color: var(--forest);
+    border: 1px solid rgba(44,61,46,0.2);
+  }
+
+  .film-card.featured .badge-live {
+    background: rgba(184,146,42,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(184,146,42,0.3);
+  }
+
+  .badge-upcoming {
+    background: rgba(184,146,42,0.1);
+    color: var(--gold);
+    border: 1px solid rgba(184,146,42,0.3);
+  }
+
+  /* AUDIENCE */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .audience-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+
+  .audience-card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .audience-card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.35;
+  }
+
+  .engagement-highlight {
+    background: var(--forest);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-top: 20px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .engagement-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .engagement-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.75;
+  }
+
+  .engagement-text strong { color: var(--cream); font-weight: 500; }
+
+  /* COLLAB */
+  .collab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .collab-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 18px;
+    background: var(--warm-white);
+    transition: border-color 0.2s;
+  }
+
+  .collab-card:hover { border-color: var(--gold); }
+
+  .collab-icon { font-size: 20px; margin-bottom: 10px; }
+
+  .collab-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+
+  .collab-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--forest);
+    padding: 64px 56px;
+  }
+
+  .contact-section .section-eyebrow { color: var(--gold); }
+  .contact-section .section-eyebrow::after { background: rgba(255,255,255,0.1); }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-section .section-body { color: rgba(245,240,232,0.65); max-width: 460px; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .contact-item {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 8px;
+    padding: 18px 22px;
+  }
+
+  .contact-item-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .contact-item-value {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .contact-item-value a {
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184,146,42,0.4);
+  }
+
+  .contact-item-value a:hover { border-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 22px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: rgba(245,240,232,0.35);
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 14px 24px; }
+    .nav-links { gap: 16px; }
+    .hero { padding: 52px 28px 44px; }
+    .hero-name { font-size: 52px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(3) { border-top: 1px solid var(--border); }
+    .stat:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+    .section { padding: 44px 28px; }
+    .film-card-inner { flex-direction: column; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .collab-grid { grid-template-columns: 1fr 1fr; }
+    .contact-section { padding: 44px 28px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { padding: 20px 28px; flex-direction: column; gap: 6px; text-align: center; }
+    .engagement-highlight { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Ndela Kate</a>
+  <ul class="nav-links">
+    <li><a href="#films">Films</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#collab">Collaborate</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">Creative Fashion Storyteller · Nairobi</div>
+  <h1 class="hero-name">Style with <em>Ndela</em></h1>
+  <div class="hero-bio">
+    <div class="hero-bio-line1">Digital creator · Creative fashion storyteller</div>
+    <div class="hero-bio-line2">Every episode tells a story.</div>
+  </div>
+  <div class="hero-cta">
+    <a href="#films" class="btn-primary">Watch the films</a>
+    <a href="#contact" class="btn-ghost">Work with Ndela</a>
+  </div>
+  <div class="hero-handle">@ndela_kate on Instagram</div>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-number">1.3K</div>
+    <div class="stat-label">Followers</div>
+    <div class="stat-note">Organic growth</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">1,800</div>
+    <div class="stat-label">Avg. views</div>
+    <div class="stat-note">Per episode</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">~9%</div>
+    <div class="stat-label">Engagement rate</div>
+    <div class="stat-note">Industry avg. 1–3%</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">3+</div>
+    <div class="stat-label">Films made</div>
+    <div class="stat-note">EP 3 in production</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-eyebrow">The creator</div>
+  <h2 class="section-title">Who is Ndela</h2>
+  <p class="section-body">
+    Ndela is a Nairobi-based digital creator, fashion storyteller, and digital marketing professional.
+    Named after Mandela by her father, she creates cinematic fashion episodes — short-form stories
+    where style is never just style. Each film is conceived, written, directed, shot, and edited
+    by Ndela alone, from her home in Nairobi.
+  </p>
+
+  <div class="quote-block">
+    <p class="quote-text">"Every episode tells a story. The format follows the feeling — not the other way around."</p>
+  </div>
+
+  <p class="section-body">
+    With a background in digital marketing, Ndela brings both creative instinct and
+    strategic thinking to every collaboration — understanding not just how to tell a story,
+    but how to make it land with the right audience, at the right moment, in the right way.
+    She doesn't place products inside content. She builds worlds and invites brands into them.
+  </p>
+</section>
+
+<!-- FILMS -->
+<section class="section" id="films">
+  <div class="section-eyebrow">The work</div>
+  <h2 class="section-title">Films</h2>
+  <p class="section-body">Each film is its own world — a self-contained fashion story with its own mood, format, and feeling. What every film shares is craft, intention, and a story worth telling.</p>
+
+  <div class="films-grid">
+
+    <!-- BREATHING TIME — FEATURED -->
+    <div class="film-card featured">
+      <div class="film-card-inner">
+        <div class="film-left">
+          <div class="film-tag">Standalone film · Birthday · 2025</div>
+          <div class="film-title">Breathing Time</div>
+          <div class="film-desc">
+            Shot in the forests of Tigoni with a full production team — videographer, makeup artist,
+            and creative director — Breathing Time is a meditation on becoming. A wall clock attached
+            to a breathing mask. A woman in a forest, literally breathing time. A story of strength,
+            creativity, and a new chapter full of possibilities. The film that marked the doorway to
+            who Ndela is becoming.
+          </div>
+          <div class="film-meta">
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Tigoni forest, Kenya</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Full production team</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Concept: strength &amp; becoming</div>
+          </div>
+          <a href="https://www.instagram.com/reel/DT4nJ5FDONL/" target="_blank" rel="noopener" class="film-link">
+            Watch the film <span class="film-link-arrow">↗</span>
+          </a>
+        </div>
+        <div class="film-badge badge-live">Live</div>
+      </div>
+    </div>
+
+    <!-- EP 2 -->
+    <div class="film-card">
+      <div class="film-card-inner">
+        <div class="film-left">
+          <div class="film-tag">Style with Ndela · Episode 02</div>
+          <div class="film-title">Honouring my mother's fashion</div>
+          <div class="film-desc">
+            Ndela's most personal episode and her best work to date. A tribute to her mother's style —
+            recreating outfits from her childhood alongside her mother's wardrobe. Going back down
+            memory lane to find where her fashion sense was born. A love letter told entirely through
+            clothing, shot at home in a fully transformed space.
+          </div>
+          <div class="film-meta">
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Nairobi, Kenya</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Shot solo at home</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Concept: memory &amp; identity</div>
+          </div>
+          <a href="https://www.instagram.com/ndela.kate/reel/DZciLHXMJmA/" target="_blank" rel="noopener" class="film-link">
+            Watch the film <span class="film-link-arrow">↗</span>
+          </a>
+        </div>
+        <div class="film-badge badge-live">Live</div>
+      </div>
+    </div>
+
+    <!-- EP 1 -->
+    <div class="film-card">
+      <div class="film-card-inner">
+        <div class="film-left">
+          <div class="film-tag">Style with Ndela · Episode 01</div>
+          <div class="film-title">The beginning</div>
+          <div class="film-desc">
+            The opening statement of the Style with Ndela series. A get-ready-with-me that doubles
+            as an introduction — Ndela's eye, her world, her voice. The door into the series and
+            the first look at what creative fashion storytelling means to her.
+          </div>
+          <div class="film-meta">
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Nairobi, Kenya</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Shot solo at home</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Concept: arrival &amp; introduction</div>
+          </div>
+          <a href="https://www.instagram.com/ndela.kate/reel/DZIwDVbMH9j/" target="_blank" rel="noopener" class="film-link">
+            Watch the film <span class="film-link-arrow">↗</span>
+          </a>
+        </div>
+        <div class="film-badge badge-live">Live</div>
+      </div>
+    </div>
+
+    <!-- EP 3 -->
+    <div class="film-card">
+      <div class="film-card-inner">
+        <div class="film-left">
+          <div class="film-tag">Style with Ndela · Episode 03 · In collaboration with Ajab</div>
+          <div class="film-title">Built from the same foundation</div>
+          <div class="film-desc">
+            Fashion meets everyday Nairobi life. A cinematic episode created in collaboration
+            with Ajab Premium Maize Meal for the #MakeItAjab challenge — weaving editorial
+            fashion into the warmth of a family cooking scene. The brand connection is made
+            visually, never stated. Currently in production.
+          </div>
+          <div class="film-meta">
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Nairobi, Kenya</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Brand: Ajab · #MakeItAjab</div>
+            <div class="film-meta-item"><span class="film-meta-dot"></span> Concept: culture &amp; foundation</div>
+          </div>
+        </div>
+        <div class="film-badge badge-upcoming">In production</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="section" id="audience">
+  <div class="section-eyebrow">The community</div>
+  <h2 class="section-title">Who watches</h2>
+  <p class="section-body">A small, loyal, and highly engaged community — majority women who care about fashion, culture, and authentic African storytelling. Viewers who stay, share, and come back.</p>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="audience-card-label">Primary audience</div>
+      <div class="audience-card-value">Women, 18–30</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-card-label">Geography</div>
+      <div class="audience-card-value">Kenya · East Africa · African diaspora</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-card-label">Interests</div>
+      <div class="audience-card-value">Fashion, culture, African identity, lifestyle</div>
+    </div>
+    <div class="audience-card">
+      <div class="audience-card-label">Reach quality</div>
+      <div class="audience-card-value">Views consistently exceed follower count — organic discovery at work</div>
+    </div>
+  </div>
+
+  <div class="engagement-highlight">
+    <div class="engagement-big">134%</div>
+    <div class="engagement-text">
+      <strong>Content travels beyond the following.</strong><br>
+      Averaging 1,400–1,800 views on a 1,345-follower account, Style with Ndela
+      consistently pulls new viewers through organic reach — brand integrations
+      land in front of audiences still discovering her.
+    </div>
+  </div>
+</section>
+
+<!-- COLLAB -->
+<section class="section" id="collab">
+  <div class="section-eyebrow">Working together</div>
+  <h2 class="section-title">Collaboration formats</h2>
+  <p class="section-body">Ndela's digital marketing background means every collaboration is both creatively led and strategically grounded. She doesn't make ads. She makes films — and brands earn their place in the story.</p>
+
+  <div class="collab-grid">
+    <div class="collab-card">
+      <div class="collab-icon">🎬</div>
+      <div class="collab-title">Branded episode</div>
+      <div class="collab-desc">A full cinematic episode built around your brand's world and values. The story is built for you — product earns its place from the first frame.</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-icon">✂️</div>
+      <div class="collab-title">Product integration</div>
+      <div class="collab-desc">Your product lives naturally inside a film — in frame, in context, connected visually to the story rather than placed on top of it.</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-icon">📸</div>
+      <div class="collab-title">Content creation</div>
+      <div class="collab-desc">Still and video content for your brand's own channels — shot and directed by Ndela in her signature editorial style.</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-icon">🎨</div>
+      <div class="collab-title">Creative direction</div>
+      <div class="collab-desc">Strategy and creative thinking for your campaign — not just visuals. Ndela's marketing background makes this a genuine offering.</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-icon">🌍</div>
+      <div class="collab-title">Challenge participation</div>
+      <div class="collab-desc">A brand challenge entry that actually stands out — as demonstrated in the Ajab #MakeItAjab collaboration currently in production.</div>
+    </div>
+    <div class="collab-card">
+      <div class="collab-icon">🤝</div>
+      <div class="collab-title">Brand ambassador</div>
+      <div class="collab-desc">An ongoing relationship — Ndela becomes a consistent, recognisable presence for your brand across multiple films and touchpoints.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-eyebrow">Let's build something</div>
+  <h2 class="section-title">Get in touch</h2>
+  <p class="section-body">Open to brand collaborations, content creation, and creative direction. Let's talk about what we can make together.</p>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-item-label">Email</div>
+      <div class="contact-item-value"><a href="mailto:ndelakate@gmail.com">ndelakate@gmail.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Instagram</div>
+      <div class="contact-item-value"><a href="https://www.instagram.com/ndela.kate/" target="_blank" rel="noopener">@ndela_kate</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Based in</div>
+      <div class="contact-item-value">Nairobi, Kenya</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Available for</div>
+      <div class="contact-item-value">Brand collaborations · Content creation · Creative direction</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Style with Ndela</div>
+  <div class="footer-note">@ndela_kate · ndelakate@gmail.com</div>
+</footer>
+
+</body>
+</html>
